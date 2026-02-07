@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음쉼터 - 심리상담센터</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 0 5%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4a7c6f;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #8fb5a7;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4a7c6f;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f6 30%, #fef9f0 70%, #fdf2e9 100%);
+            padding: 100px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(139, 195, 171, 0.1);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(245, 200, 150, 0.1);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #2d5a4e;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero-text h1 .highlight {
+            color: #6ba58e;
+            position: relative;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 35px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 15px 35px;
+            background: #4a7c6f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #3d6b5f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 124, 111, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 15px 35px;
+            background: transparent;
+            color: #4a7c6f;
+            border: 2px solid #4a7c6f;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #4a7c6f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-illustration {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a8d5c2, #d4eadf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-illustration::before {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 2px dashed rgba(74, 124, 111, 0.2);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-icon {
+            font-size: 8rem;
+            opacity: 0.9;
+        }
+
+        /* 섹션 공통 */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: #2d5a4e;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .section-title .divider {
+            width: 50px;
+            height: 3px;
+            background: #8fb5a7;
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 소개 섹션 */
+        .about {
+            background: #fff;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            flex: 1;
+            min-height: 350px;
+            background: linear-gradient(135deg, #f0f7f4, #e2efe9);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: #2d5a4e;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #666;
+            font-weight: 300;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4a7c6f;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* 상담 프로그램 */
+        .programs {
+            background: #f9fbfa;
+        }
+
+        .program-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #eef3f1;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .program-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .program-card:nth-child(1) .program-icon { background: #e8f5e9; }
+        .program-card:nth-child(2) .program-icon { background: #e3f2fd; }
+        .program-card:nth-child(3) .program-icon { background: #fff3e0; }
+        .program-card:nth-child(4) .program-icon { background: #fce4ec; }
+        .program-card:nth-child(5) .program-icon { background: #f3e5f5; }
+        .program-card:nth-child(6) .program-icon { background: #e0f2f1; }
+
+        .program-card h3 {
+            font-size: 1.2rem;
+            color: #2d5a4e;
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* 상담 과정 */
+        .process {
+            background: white;
+        }
+
+        .process-steps {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #d4eadf;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a7c6f, #6ba58e);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step h4 {
+            color: #2d5a4e;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .step p {
+            color: #999;
+            font-size: 0.85rem;
+            font-weight: 300;
+            padding: 0 10px;
+        }
+
+        /* 심리검사 */
+        .self-test {
+            background: linear-gradient(135deg, #f0f7f4, #fef9f0);
+            text-align: center;
+        }
+
+        .test-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .test-question {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .test-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .test-option {
+            padding: 15px 20px;
+            border: 2px solid #e8efe8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 0.95rem;
+            background: white;
+            color: #555;
+            text-align: left;
+        }
+
+        .test-option:hover {
+            border-color: #8fb5a7;
+            background: #f5faf8;
+        }
+
+        .test-option.selected {
+            border-color: #4a7c6f;
+            background: #eef6f2;
+            color: #2d5a4e;
+            font-weight: 500;
+        }
+
+        .test-progress {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            transition: background 0.3s;
+        }
+
+        .progress-dot.active {
+            background: #4a7c6f;
+        }
+
+        .progress-dot.completed {
+            background: #8fb5a7;
+        }
+
+        .test-result {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .test-result h3 {
+            color: #2d5a4e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .test-result p {
+            color: #666;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .test-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-test {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-test-next {
+            background: #4a7c6f;
+            color: white;
+        }
+
+        .btn-test-next:hover {
+            background: #3d6b5f;
+        }
+
+        .btn-test-next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-test-prev {
+            background: #e8efe8;
+            color: #555;
+        }
+
+        .btn-test-prev:hover {
+            background: #dde8dd;
+        }
+
+        /* 후기 */
+        .reviews {
+            background: white;
+        }
+
+        .review-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: #f9fbfa;
+            border-radius: 16px;
+            padding: 35px 30px;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '\201C';
+            font-size: 4rem;
+            color: #d4eadf;
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            line-height: 1;
+        }
+
+        .review-text {
+            color: #666;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding-top: 25px;
+            font-size: 0.95rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a8d5c2, #d4eadf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .review-name {
+            font-weight: 500;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .review-info {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        /* 상담사 소개 */
+        .counselors {
+            background: #f9fbfa;
+        }
+
+        .counselor-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .counselor-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .counselor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .counselor-photo {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .counselor-card:nth-child(1) .counselor-photo { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+        .counselor-card:nth-child(2) .counselor-photo { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+        .counselor-card:nth-child(3) .counselor-photo { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+
+        .counselor-info {
+            padding: 25px;
+        }
+
+        .counselor-info h3 {
+            color: #2d5a4e;
+            margin-bottom: 5px;
+        }
+
+        .counselor-role {
+            color: #8fb5a7;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .counselor-info p {
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .counselor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .counselor-tag {
+            padding: 4px 12px;
+            background: #f0f7f4;
+            color: #4a7c6f;
+            font-size: 0.78rem;
+            border-radius: 20px;
+        }
+
+        /* 예약 */
+        .booking {
+            background: white;
+        }
+
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9fbfa;
+            border-radius: 20px;
+            padding: 50px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8efe8;
+            border-radius: 12px;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #8fb5a7;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: #4a7c6f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            background: #3d6b5f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 124, 111, 0.3);
+        }
+
+        /* FAQ */
+        .faq {
+            background: #f9fbfa;
+        }
+
+        .faq-list {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            border: 1px solid #eef3f1;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: #333;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f5faf8;
+        }
+
+        .faq-arrow {
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+            color: #8fb5a7;
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 25px 20px;
+            color: #777;
+            font-weight: 300;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #2d3b36;
+            color: #aab8b2;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aab8b2;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8fb5a7;
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        /* 모달 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h3 {
+            color: #2d5a4e;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .modal p {
+            color: #666;
+            font-weight: 300;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .modal-close {
+            padding: 12px 35px;
+            background: #4a7c6f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Noto Sans KR', sans-serif;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #3d6b5f;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-icon {
+                font-size: 5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+
+            .booking-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">마음<span>쉼터</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">센터소개</a></li>
+                <li><a href="#programs">상담 프로그램</a></li>
+                <li><a href="#process">상담 과정</a></li>
+                <li><a href="#self-test">자가검사</a></li>
+                <li><a href="#counselors">상담사</a></li>
+                <li><a href="#booking">예약하기</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>당신의 마음에<br><span class="highlight">쉼표</span>를 찍어드립니다</h1>
+                <p>
+                    지친 일상 속에서 잠시 멈춰 서도 괜찮습니다.<br>
+                    전문 심리상담사가 당신의 이야기에 귀 기울이며,<br>
+                    함께 마음의 평화를 찾아가겠습니다.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn-primary">상담 예약하기</a>
+                    <a href="#self-test" class="btn-secondary">자가검사 해보기</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-illustration">
+                    <span class="hero-icon">&#x1F343;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 센터소개 -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>마음쉼터를 소개합니다</h2>
+            <p>따뜻한 공감과 전문적인 상담으로 마음의 안정을 되찾아 드립니다</p>
+            <div class="divider"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-image">&#x1F3E1;</div>
+            <div class="about-text">
+                <h3>모든 마음은 소중합니다</h3>
+                <p>
+                    마음쉼터 심리상담센터는 2015년 개원 이래, 다양한 심리적 어려움을 겪고 있는
+                    분들께 과학적이고 전문적인 심리상담 서비스를 제공하고 있습니다.
+                </p>
+                <p>
+                    각 분야의 전문 상담사가 개인의 상황과 특성에 맞는 맞춤형 상담을
+                    진행하며, 내담자 중심의 따뜻한 상담 환경을 제공합니다.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">운영 연차</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-label">상담 건수</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">만족도</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상담 프로그램 -->
+    <section class="programs" id="programs">
+        <div class="section-title">
+            <h2>상담 프로그램</h2>
+            <p>다양한 전문 프로그램으로 최적의 솔루션을 제공합니다</p>
+            <div class="divider"></div>
+        </div>
+        <div class="program-grid">
+            <div class="program-card">
+                <div class="program-icon">&#x1F9D8;</div>
+                <h3>개인상담</h3>
+                <p>우울, 불안, 스트레스, 자존감 등 개인의 심리적 어려움에 대해 1:1로 깊이 있는 상담을 진행합니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">&#x1F46B;</div>
+                <h3>커플·부부상담</h3>
+                <p>관계 갈등, 소통 문제, 신뢰 회복 등 파트너와의 관계를 건강하게 회복할 수 있도록 도와드립니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">&#x1F46A;</div>
+                <h3>가족상담</h3>
+                <p>가족 간 갈등, 양육 문제, 세대 간 소통 등 가족 관계의 회복과 성장을 지원합니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">&#x1F9D2;</div>
+                <h3>아동·청소년상담</h3>
+                <p>학교 부적응, 교우관계, 진로 고민, ADHD 등 성장기 아이들의 건강한 발달을 돕습니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">&#x1F3A8;</div>
+                <h3>미술·놀이치료</h3>
+                <p>언어로 표현하기 어려운 감정을 예술 활동을 통해 자연스럽게 표출하고 치유합니다.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">&#x1F4CB;</div>
+                <h3>심리검사</h3>
+                <p>MMPI, MBTI, 성격검사, 지능검사 등 과학적 도구를 활용한 정확한 심리 평가를 제공합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상담 과정 -->
+    <section class="process" id="process">
+        <div class="section-title">
+            <h2>상담은 이렇게 진행됩니다</h2>
+            <p>편안하고 체계적인 과정으로 안내해 드립니다</p>
+            <div class="divider"></div>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>상담 예약</h4>
+                <p>전화 또는 온라인으로<br>편하게 예약하세요</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>초기 면담</h4>
+                <p>상담 목표를 설정하고<br>맞춤 계획을 수립합니다</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>본 상담</h4>
+                <p>전문 상담사와 함께<br>깊이 있는 상담을 진행합니다</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>성장과 종결</h4>
+                <p>변화를 확인하고<br>건강한 일상으로 돌아갑니다</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자가검사 -->
+    <section class="self-test" id="self-test">
+        <div class="section-title">
+            <h2>스트레스 자가검사</h2>
+            <p>최근 2주간의 상태를 떠올리며 답해보세요</p>
+            <div class="divider"></div>
+        </div>
+        <div class="test-container">
+            <div id="testArea">
+                <div class="test-progress" id="testProgress"></div>
+                <div class="test-question" id="testQuestion"></div>
+                <div class="test-options" id="testOptions"></div>
+                <div class="test-nav">
+                    <button class="btn-test btn-test-prev" id="prevBtn" onclick="prevQuestion()">이전</button>
+                    <button class="btn-test btn-test-next" id="nextBtn" onclick="nextQuestion()">다음</button>
+                </div>
+            </div>
+            <div class="test-result" id="testResult">
+                <div class="result-icon" id="resultIcon"></div>
+                <h3 id="resultTitle"></h3>
+                <p id="resultText"></p>
+                <a href="#booking" class="btn-primary">전문 상담 받아보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 후기 -->
+    <section class="reviews" id="reviews">
+        <div class="section-title">
+            <h2>내담자 후기</h2>
+            <p>마음쉼터와 함께한 분들의 이야기입니다</p>
+            <div class="divider"></div>
+        </div>
+        <div class="review-grid">
+            <div class="review-card">
+                <p class="review-text">
+                    오랫동안 혼자 끌어안고 있던 우울감을 상담을 통해 하나씩 풀어갈 수 있었습니다.
+                    선생님의 따뜻한 공감이 큰 힘이 되었어요.
+                </p>
+                <div class="review-author">
+                    <div class="review-avatar">&#x1F64D;</div>
+                    <div>
+                        <div class="review-name">김O영 님</div>
+                        <div class="review-info">개인상담 · 6개월</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">
+                    부부 사이에 쌓인 오해가 상담을 통해 풀리기 시작했어요.
+                    서로의 마음을 이해하게 되면서 대화가 다시 시작되었습니다.
+                </p>
+                <div class="review-author">
+                    <div class="review-avatar">&#x1F468;</div>
+                    <div>
+                        <div class="review-name">이O준 님</div>
+                        <div class="review-info">부부상담 · 4개월</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">
+                    아이의 학교 적응 문제로 걱정이 많았는데, 놀이치료를 통해 아이가
+                    밝아지는 모습을 보니 정말 감사합니다.
+                </p>
+                <div class="review-author">
+                    <div class="review-avatar">&#x1F469;</div>
+                    <div>
+                        <div class="review-name">박O미 님</div>
+                        <div class="review-info">아동상담 · 8개월</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상담사 소개 -->
+    <section class="counselors" id="counselors">
+        <div class="section-title">
+            <h2>전문 상담사</h2>
+            <p>풍부한 경험과 전문 자격을 갖춘 상담사가 함께합니다</p>
+            <div class="divider"></div>
+        </div>
+        <div class="counselor-grid">
+            <div class="counselor-card">
+                <div class="counselor-photo">&#x1F469;&#x200D;&#x2695;&#xFE0F;</div>
+                <div class="counselor-info">
+                    <h3>정은혜 선생님</h3>
+                    <div class="counselor-role">센터장 · 임상심리전문가</div>
+                    <p>서울대학교 심리학과 석사, 15년 이상의 임상 경험으로 깊이 있는 상담을 제공합니다.</p>
+                    <div class="counselor-tags">
+                        <span class="counselor-tag">우울</span>
+                        <span class="counselor-tag">불안</span>
+                        <span class="counselor-tag">트라우마</span>
+                    </div>
+                </div>
+            </div>
+            <div class="counselor-card">
+                <div class="counselor-photo">&#x1F468;&#x200D;&#x2695;&#xFE0F;</div>
+                <div class="counselor-info">
+                    <h3>김태윤 선생님</h3>
+                    <div class="counselor-role">수석상담사 · 가족치료전문가</div>
+                    <p>연세대학교 상담학과 박사, 가족과 커플 관계 회복을 위한 전문 상담을 진행합니다.</p>
+                    <div class="counselor-tags">
+                        <span class="counselor-tag">부부상담</span>
+                        <span class="counselor-tag">가족치료</span>
+                        <span class="counselor-tag">소통</span>
+                    </div>
+                </div>
+            </div>
+            <div class="counselor-card">
+                <div class="counselor-photo">&#x1F469;&#x200D;&#x1F3A8;</div>
+                <div class="counselor-info">
+                    <h3>박서연 선생님</h3>
+                    <div class="counselor-role">아동상담사 · 미술치료전문가</div>
+                    <p>이화여자대학교 미술치료학과 석사, 아이들의 마음을 예술로 치유합니다.</p>
+                    <div class="counselor-tags">
+                        <span class="counselor-tag">놀이치료</span>
+                        <span class="counselor-tag">미술치료</span>
+                        <span class="counselor-tag">ADHD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 예약하기 -->
+    <section class="booking" id="booking">
+        <div class="section-title">
+            <h2>상담 예약</h2>
+            <p>편하신 시간에 맞춰 상담을 예약해 주세요</p>
+            <div class="divider"></div>
+        </div>
+        <div class="booking-container">
+            <form onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>이름</label>
+                        <input type="text" placeholder="이름을 입력해주세요" required>
+                    </div>
+                    <div class="form-group">
+                        <label>연락처</label>
+                        <input type="tel" placeholder="010-0000-0000" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>희망 날짜</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>희망 시간</label>
+                        <select required>
+                            <option value="">선택해주세요</option>
+                            <option>오전 10:00</option>
+                            <option>오전 11:00</option>
+                            <option>오후 1:00</option>
+                            <option>오후 2:00</option>
+                            <option>오후 3:00</option>
+                            <option>오후 4:00</option>
+                            <option>오후 5:00</option>
+                            <option>오후 6:00</option>
+                            <option>오후 7:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>상담 유형</label>
+                    <select required>
+                        <option value="">선택해주세요</option>
+                        <option>개인상담</option>
+                        <option>커플·부부상담</option>
+                        <option>가족상담</option>
+                        <option>아동·청소년상담</option>
+                        <option>미술·놀이치료</option>
+                        <option>심리검사</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>상담 내용 (선택)</label>
+                    <textarea placeholder="상담받고 싶은 내용을 간단히 적어주세요. 비밀이 보장됩니다."></textarea>
+                </div>
+                <button type="submit" class="form-submit">예약 신청하기</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="section-title">
+            <h2>자주 묻는 질문</h2>
+            <p>궁금하신 점을 확인해 보세요</p>
+            <div class="divider"></div>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>상담 비용은 얼마인가요?</span>
+                    <span class="faq-arrow">&#x25BC;</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        개인상담은 회당 80,000~120,000원, 부부·가족상담은 150,000~200,000원입니다.
+                        초기 상담 시 비용 안내를 자세히 드리며, 경제적 어려움이 있으신 경우
+                        슬라이딩 스케일 제도를 운영하고 있습니다.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>상담 시간은 얼마나 걸리나요?</span>
+                    <span class="faq-arrow">&#x25BC;</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        개인상담은 1회 50분, 부부·가족상담은 1회 80분을 기본으로 합니다.
+                        상담 주기는 주 1회를 권장하며, 상황에 따라 조절 가능합니다.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>비밀이 보장되나요?</span>
+                    <span class="faq-arrow">&#x25BC;</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        네, 모든 상담 내용은 철저히 비밀이 보장됩니다. 상담사는 윤리 규정에 따라
+                        내담자의 동의 없이 상담 내용을 외부에 공개하지 않습니다.
+                        단, 법적으로 정해진 예외 사항은 초기 상담 시 안내드립니다.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>온라인 상담도 가능한가요?</span>
+                    <span class="faq-arrow">&#x25BC;</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        네, 화상 상담과 전화 상담을 제공하고 있습니다. 방문이 어려운 경우나
+                        원거리에 계신 분도 편하게 상담받으실 수 있습니다.
+                        예약 시 온라인 상담을 선택해 주세요.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>상담을 받아야 할지 모르겠어요.</span>
+                    <span class="faq-arrow">&#x25BC;</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        일상생활에 지장을 줄 정도의 감정적 어려움, 반복되는 관계 문제,
+                        원인 모를 불안이나 무기력함을 느끼신다면 상담이 도움이 될 수 있습니다.
+                        위의 자가검사를 해보시거나, 부담 없이 전화 문의 주시면 안내드리겠습니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>마음쉼터 심리상담센터</h3>
+                <p>
+                    모든 사람의 마음에는 치유의 힘이 있습니다.<br>
+                    마음쉼터는 그 힘을 발견하고 키워나가는<br>
+                    여정에 함께합니다.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>바로가기</h4>
+                <ul>
+                    <li><a href="#about">센터소개</a></li>
+                    <li><a href="#programs">상담 프로그램</a></li>
+                    <li><a href="#counselors">상담사 소개</a></li>
+                    <li><a href="#booking">예약하기</a></li>
+                    <li><a href="#faq">자주 묻는 질문</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>문의 안내</h4>
+                <p>&#x1F4DE; 02-1234-5678</p>
+                <p>&#x1F4E7; hello@maumshelter.kr</p>
+                <p>&#x1F4CD; 서울시 강남구 테헤란로 123, 5층</p>
+                <p>&#x1F552; 평일 10:00 ~ 21:00 / 토 10:00 ~ 17:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 마음쉼터 심리상담센터. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- 예약 완료 모달 -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <div style="font-size: 3rem; margin-bottom: 15px;">&#x2705;</div>
+            <h3>예약 신청이 완료되었습니다</h3>
+            <p>
+                담당자가 확인 후 입력하신 연락처로<br>
+                빠른 시일 내에 연락드리겠습니다.<br>
+                감사합니다.
+            </p>
+            <button class="modal-close" onclick="closeModal()">확인</button>
+        </div>
+    </div>
+
+    <script>
+        // 모바일 메뉴 토글
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // 네비게이션 링크 클릭 시 모바일 메뉴 닫기
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // FAQ 토글
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isOpen = item.classList.contains('open');
+
+            // 모든 FAQ 닫기
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('open');
+                faq.querySelector('.faq-answer').style.maxHeight = '0';
+            });
+
+            if (!isOpen) {
+                item.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        // 예약 폼 제출
+        function submitBooking(e) {
+            e.preventDefault();
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        // 자가검사
+        const questions = [
+            {
+                q: "최근 2주간, 일상적인 활동에 대한 흥미나 즐거움이 줄어든 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "잠들기 어렵거나, 자주 깨거나, 너무 많이 자는 등 수면 문제가 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "피로감을 느끼거나 에너지가 없다고 느낀 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "자신에 대해 부정적으로 느끼거나, 자신이 실패자라고 느낀 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "집중하기 어렵거나 결정을 내리기 힘들었던 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "기분이 가라앉거나, 우울하거나, 희망이 없다고 느낀 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            },
+            {
+                q: "불안하거나 초조하거나 안절부절못한 적이 있나요?",
+                options: ["전혀 없다", "가끔 그렇다", "자주 그렇다", "거의 매일 그렇다"]
+            }
+        ];
+
+        let currentQ = 0;
+        let answers = new Array(questions.length).fill(-1);
+
+        function renderQuestion() {
+            const progressHTML = questions.map((_, i) => {
+                let cls = 'progress-dot';
+                if (i === currentQ) cls += ' active';
+                else if (answers[i] >= 0) cls += ' completed';
+                return `<div class="${cls}"></div>`;
+            }).join('');
+
+            document.getElementById('testProgress').innerHTML = progressHTML;
+            document.getElementById('testQuestion').textContent =
+                `Q${currentQ + 1}. ${questions[currentQ].q}`;
+
+            const optionsHTML = questions[currentQ].options.map((opt, i) => {
+                const selected = answers[currentQ] === i ? ' selected' : '';
+                return `<button class="test-option${selected}" onclick="selectOption(${i})">${opt}</button>`;
+            }).join('');
+
+            document.getElementById('testOptions').innerHTML = optionsHTML;
+            document.getElementById('prevBtn').style.display = currentQ === 0 ? 'none' : 'inline-block';
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = currentQ === questions.length - 1 ? '결과 보기' : '다음';
+            nextBtn.disabled = answers[currentQ] === -1;
+        }
+
+        function selectOption(idx) {
+            answers[currentQ] = idx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (answers[currentQ] === -1) return;
+            if (currentQ < questions.length - 1) {
+                currentQ++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQ > 0) {
+                currentQ--;
+                renderQuestion();
+            }
+        }
+
+        function showResult() {
+            const total = answers.reduce((sum, a) => sum + a, 0);
+            const maxScore = (questions.length) * 3;
+            const percentage = (total / maxScore) * 100;
+
+            let icon, title, text;
+
+            if (percentage <= 25) {
+                icon = '&#x1F60A;';
+                title = '양호한 상태입니다';
+                text = '현재 심리 상태가 비교적 안정적입니다. 지금의 좋은 상태를 유지하기 위해 규칙적인 생활과 긍정적인 활동을 지속해 보세요. 힘들 때는 언제든 도움을 요청하는 것도 좋은 방법입니다.';
+            } else if (percentage <= 50) {
+                icon = '&#x1F914;';
+                title = '가벼운 스트레스가 있습니다';
+                text = '일상적인 수준의 스트레스를 경험하고 계십니다. 충분한 휴식과 자기 돌봄을 통해 관리할 수 있습니다. 증상이 지속된다면 전문 상담을 고려해 보시는 것을 권합니다.';
+            } else if (percentage <= 75) {
+                icon = '&#x1F61F;';
+                title = '주의가 필요한 상태입니다';
+                text = '중간 수준 이상의 심리적 어려움을 경험하고 계십니다. 혼자 감당하기보다는 전문 상담사와의 상담을 통해 마음의 짐을 덜어보시길 권합니다. 도움을 받는 것은 용기 있는 선택입니다.';
+            } else {
+                icon = '&#x1F4AA;';
+                title = '전문적인 도움이 권장됩니다';
+                text = '현재 상당한 수준의 심리적 스트레스를 겪고 계신 것으로 보입니다. 전문 심리상담을 통해 현재의 어려움을 함께 다루어 보시길 강력히 권합니다. 당신은 혼자가 아닙니다.';
+            }
+
+            document.getElementById('testArea').style.display = 'none';
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.style.display = 'block';
+            document.getElementById('resultIcon').innerHTML = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultText').textContent = text;
+        }
+
+        // 초기화
+        renderQuestion();
+
+        // 스무스 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
